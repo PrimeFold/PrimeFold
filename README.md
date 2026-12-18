@@ -1,7 +1,7 @@
 # Hey, I'm Aditya 👋
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2500&pause=800&color=2563EB&center=true&vCenter=true&width=600&lines=Cloud+Native+%26+Go+Systems+Engineer;Upstream+Prometheus+%26+Thanos+Contributor;L4+Proxies+%7C+Concurrency+%7C+Observability;Zero-Allocation+Go+Performance" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2500&pause=800&color=2563EB&center=true&vCenter=true&width=640&lines=Go+Systems+%26+Cloud-Native+Engineer;Upstream+Prometheus+%26+CNCF+Contributor;Kubernetes+Operators+(controller-runtime+%26+client-go);Zero-Allocation+Data+Planes+%26+WAL+Storage" alt="Typing SVG" />
 </p>
 
 <p align="center">
@@ -20,66 +20,65 @@
 
 ## 🧑‍💻 About Me
 
-I am a systems and backend engineer focused on **high-throughput, cloud-native infrastructure in Go**. I operate at the intersection of network sockets, zero-allocation memory pooling (`sync.Pool`), cache-line contention, and high-concurrency runtime primitives.
+Go systems and cloud-native infrastructure engineer building at the intersection of **networked data planes, crash-resilient storage, and Kubernetes control planes**.
 
-- Upstream contributor to **Prometheus**, **Thanos**, and **OpenCost**.
-- Building benchmarked, low-latency data plane components (L4 reverse proxies, lock-striped rate limiters, concurrent storage engines).
-- Relentless focus on correctness: race verification (`go test -race`), heap profiling (`pprof`), and table-driven test suites.
-
----
-
-## 🌐 Upstream Cloud-Native Contributions (CNCF)
-
-| Project | Organization | PR / Impact | Status | Tech |
-|---|---|---|---|---|
-| [**Prometheus Core**](https://github.com/prometheus/prometheus) | CNCF / Graduated | [#20256](https://github.com/prometheus/prometheus/pull/20256) · Comprehensive test coverage across `model/labels` (label validation, hashing, `StringNoSpace` sanitization). Reviewed by Bartek Płotka. | **Merged** | Go, Metrics, CI |
-| [**Thanos**](https://github.com/thanos-io/thanos) | CNCF / Graduated | [#9136](https://github.com/thanos-io/thanos/pull/9136) · Resolved native histogram counter reset losses across replica switches in `pkg/dedup/iter.go` (+91.1% pkg coverage). | **In Review** | Go, PromQL, Dedup |
-| [**OpenCost**](https://github.com/opencost/opencost) | CNCF / Sandbox | [#4144](https://github.com/opencost/opencost/pull/4144) · Lifecycle unit tests for `ConfigMapWatchers.Stop()`, achieving 100% method coverage (+14.3% pkg jump). | **Open** | Go, Concurrency |
-| [**OpenCost**](https://github.com/opencost/opencost) | CNCF / Sandbox | [#4146](https://github.com/opencost/opencost/pull/4146) · Dead code elimination in `ParseAggregationProperties` & Prometheus sanitization tests. | **Open** | Go, Prometheus |
-| [**Jaeger Tracing**](https://github.com/jaegertracing/jaeger) | CNCF / Graduated | [#9956](https://github.com/jaegertracing/jaeger/pull/9956) · Unit test suites for runtime build metrics. | **Open** | Go, Distributed Tracing |
+- **Upstream Go Contributor:** Merged PRs in **Prometheus Core**, **Gigapipe**, and **Keploy**; active core PRs in review with Prometheus maintainers (`@bwplotka`, `@bboreham`, `@jamesconwaydev`).
+- **Kubernetes & Observability:** Building production-style Kubernetes Operators (`controller-runtime`, `client-go`, `cert-manager` webhooks, `envtest`) and `EndpointSlice`-driven L4 proxies.
+- **Systems Discipline:** Standard-library-first Go (`net`, `sync`, `sync/atomic`, `hash/crc32`), `-race` verification, and zero-allocation benchmarking (`testing.B`, `pprof`).
 
 ---
 
-## ⚡ Featured Systems Projects
+## 🌐 Upstream Open Source Contributions
 
-### 🔹 [PortPulse](https://github.com/PrimeFold/portpulse) · High-Performance Cloud-Native API Gateway
-A production-grade API gateway and Layer-4 reverse proxy engineered for minimal overhead under heavy connection loads.
-- **Lock-Striped Rate Limiter:** 32-shard partitioned concurrency model benchmarked at **~7.95M ops/s**, completely eliminating global mutex contention.
-- **Observability & Draining:** Integrated gRPC distributed tracing context propagation and clean graceful socket draining on termination.
-- **Stack:** Go · L4 Proxy · Lock Striping · gRPC · Distributed Tracing · Benchmarks
-
-### 🔹 [GoBalance](https://github.com/PrimeFold/gobalance) · Zero-Allocation L4 TCP Reverse Proxy
-A high-throughput Layer 4 TCP load balancer written in Go with least-connections routing, dynamic health-check daemon, and live Prometheus metric exposition.
-- **Zero-Allocation Data Plane:** Benchmarked at **26 ns/op** with **0 heap allocations/op** using a global 32KB `sync.Pool` buffer recycling pipeline.
-- **Reliability:** Built with atomic counters, `net/http/pprof` runtime profiling, and graceful socket connection draining.
-- **Stack:** Go · TCP Sockets · sync.Pool · Prometheus · pprof · Benchmarks
-
-### 🔹 [ByteCache](https://github.com/PrimeFold/bytecache) · Concurrent In-Memory Key-Value Store
-An in-memory key-value database running over raw TCP sockets with active background TTL expiration.
-- **Throughput:** Clocking **50M+ reads/sec (20.4 ns/op)** and **31M+ writes/sec (31.8 ns/op)** under `-race` verification with zero heap allocations on hot paths.
-- **Concurrency:** Thread-safe read/write locking via sharded `sync.RWMutex`, active background eviction daemon preventing memory leaks.
-- **Stack:** Go · Raw TCP Protocol · sync.RWMutex · Cobra CLI · Benchmarks
-
-### 🔹 [PulseGuard](https://github.com/PrimeFold/pulseguard) · Autonomous SRE Incident Response Platform
-A multi-tenant production console that ingests raw production logs, aggregates errors using SHA-256 signatures and sliding-window rate-limiting, and utilizes an AI agent with RAG (pgvector) to draft hotfixes.
-- **Stack:** Go / Next.js · Redis · PostgreSQL + pgvector · Prisma · Docker
+| Project | PR / Impact | Status | Area |
+|---|---|---|---|
+| [**Prometheus Core**](https://github.com/prometheus/prometheus) | [#20256](https://github.com/prometheus/prometheus/pull/20256) · Unit test coverage for `StringNoSpace`, hashing, and matcher helpers in `model/labels` (+236/-12). | **Merged** | Go, `model/labels` |
+| [**Gigapipe**](https://github.com/metrico/gigapipe) | [#1140](https://github.com/metrico/gigapipe/pull/1140) · Fixed Tempo v2 tag values endpoint returning tag names when `q` is omitted + integration test (`Fixes #1131`). | **Merged** | Go, TraceQL |
+| [**Keploy**](https://github.com/keploy/keploy) | [#5260](https://github.com/keploy/keploy/pull/5260) · Prevented nil/empty slice panic in Postman form-data file importer with regression tests (`Fixes #4630`). | **Merged** | Go, Testing |
+| [**Prometheus Core**](https://github.com/prometheus/prometheus) | [#20560](https://github.com/prometheus/prometheus/pull/20560) · Fixed `stringlabels` `1<<24` off-by-one (`16777215`-byte ceiling) and set `1MB` default `label_value_length_limit`. Approved by `@bboreham`. | **Approved / In Review** | Go, `config`, `labels` |
+| [**Prometheus Core**](https://github.com/prometheus/prometheus) | [#20454](https://github.com/prometheus/prometheus/pull/20454) · Enforced lexicographical label-sorting validation across Remote Write 1.0/2.0 (`storage/remote`, `writev2`). | **In Review** | Go, Remote Write |
+| [**Polar Signals FrostDB**](https://github.com/polarsignals/frostdb) | [#1015](https://github.com/polarsignals/frostdb/pull/1015) · Enforced two-stage aggregation in `physicalplan` independent of `GOMAXPROCS` (`Fixes #769`). | **Open** | Go, Columnar Engine |
+| [**Thanos**](https://github.com/thanos-io/thanos) & [**Coroot**](https://github.com/coroot/coroot) | [thanos#9136](https://github.com/thanos-io/thanos/pull/9136) (native histogram dedup) · [coroot#1122](https://github.com/coroot/coroot/pull/1122) (`machine_id` node correlation). | **Open** | Go, Observability |
 
 ---
 
-## 🛠️ Technical Competence
+## ⚡ Featured Systems & Kubernetes Projects
 
-- **Languages:** Go (Runtime internals, Goroutines, Channels, Atomics, Memory Pooling), TypeScript, SQL, Bash
-- **Systems & Networking:** Layer-4 TCP Sockets, gRPC (HTTP/2), Reverse Proxies, Wire Protocols, Lock Striping, Cache Contention Mitigation
-- **Cloud-Native & Observability:** Prometheus (client_golang, PromQL, metric exposition), OpenTelemetry, Jaeger, Thanos, Kubernetes (k8s.io/api, client-go)
-- **Diagnostics & Profiling:** `pprof` (CPU/Heap/Block), `go test -race`, Benchmark Suites (`testing.B`), Linux systems programming, Docker
+### 🔹 [portpulse-operator](https://github.com/PrimeFold/portpulse-operator) · Kubernetes Operator (`controller-runtime` & Kubebuilder)
+Declarative Kubernetes Operator managing [`portpulse`](https://github.com/PrimeFold/portpulse) edge API gateway deployments via `PortPulseGateway` CRDs (`gateway.primefold.dev/v1alpha1`).
+- **Control Plane & Webhooks:** Reconciles `Deployment` and `Service` resources (`ctrl.CreateOrUpdate`, `OwnerReferences`, `GenerationChangedPredicate`, Finalizers, K8s Events) with live `cert-manager` mTLS Defaulting/Validating Admission Webhooks.
+- **Observability & Verification:** Exposes custom Prometheus metrics (`portpulse_operator_ready_replicas`, `reconciles_total`) and passes `envtest` on Kubernetes 1.37 (**75.5%** controller / **93.9%** webhook coverage).
+
+### 🔹 [k8s-watch](https://github.com/PrimeFold/k8s-watch) · Kubernetes-Native L4 TCP Load Balancer
+In-cluster Layer-4 TCP reverse proxy built directly on `client-go` `EndpointSlice` `SharedInformer`s and least-privilege RBAC.
+- **Lock-Free Routing:** Swaps ready Pod IPs via `atomic.Pointer[[]string]` and routes round-robin with `atomic.Uint64` at **17.86 ns/op, 0 allocs/op** (`BenchmarkPickBackend-18`), paired with 32KB `sync.Pool` socket buffering (`-race` clean).
+
+### 🔹 [wal-kv](https://github.com/PrimeFold/wal-kv) · Crash-Resilient WAL Key-Value Engine
+Minimalist in-memory KV storage engine in pure Go stdlib backed by an append-only Write-Ahead Log.
+- **Durability & Concurrency:** Binary framing with IEEE CRC32 checksums, automatic torn-write tail truncation on crash recovery, tombstone deletions, and a deadlock-free unidirectional `writeMu -> dbMu` lock hierarchy.
+
+### 🔹 [gobalance](https://github.com/PrimeFold/gobalance) · Zero-Allocation L4 TCP Reverse Proxy
+Concurrent Layer-4 TCP load balancer with least-connections routing, active TCP health probing, and Prometheus telemetry.
+- **Performance:** **26 ns/op, 0 allocs/op** on the 32KB `sync.Pool` buffer path, sustaining **22,000+ req/s**.
+
+### 🔹 [bytecache](https://github.com/PrimeFold/bytecache) · Sharded In-Memory TCP Key-Value Store
+Raw TCP in-memory KV store with active background TTL eviction and Cobra CLI.
+- **Concurrency:** 32-shard `sync.RWMutex` lock striping reaching **50M+ ops/sec** (`go test -race` clean).
 
 ---
 
-## 🚧 Active Engineering Focus
+## 🛠️ Technical Stack
 
-- Deepening low-level Go runtime internals, lockless data structures, and ring-buffer metric aggregation pipelines.
-- Upstream contributions across the CNCF observability ecosystem (Prometheus, Thanos, OpenTelemetry).
-- Targeting Tier-1 CNCF LFX Mentorships & GSoC 2027 in cloud-native systems.
+- **Languages:** Go (primary), C++, TypeScript, SQL
+- **Go Systems & Concurrency:** Go stdlib (`net`, `sync`, `sync/atomic`, `io`, `bytes`, `hash/crc32`), `sync.Pool`, Lock Striping, WAL Durability, gRPC/Protobuf v3, `-race` testing, `testing.B`, `pprof`
+- **Cloud-Native & Kubernetes:** Kubernetes (`controller-runtime`, `client-go`, Kubebuilder, CRDs, Admission Webhooks, RBAC, `envtest`), Prometheus (Remote Write, `model/labels`), Thanos, Docker, Linux
+
+---
+
+## 🚧 Current Focus
+
+- Landing upstream Prometheus Core PRs (`#20454`, `#20560`) and targeting **LFX Mentorship Spring 2027** & **GSoC 2027 (CNCF)**.
+- Open to remote Go systems / Kubernetes backend roles and scoped contract sprints.
 
 ---
 
